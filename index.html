@@ -599,8 +599,45 @@ sup, sub { font-size: .72em; line-height: 0; }
   .subsub-chip { font-size: 11.5px; }
 }
 
+/* ── 🎧 선생님 음성 해설 강의 (온라인 강의형 플레이어) ── */
+.lecture-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px; margin-top: 12px; box-shadow: var(--shadow); }
+.lecture-card.playing { border-color: var(--accent); }
+.lec-head { display: flex; align-items: center; gap: 10px; }
+.lec-badge { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-ink); display: grid; place-items: center; }
+.lec-title { font-size: 14px; font-weight: 800; letter-spacing: -.01em; }
+.lec-sub { font-size: 11.5px; color: var(--quiet); margin-top: 2px; line-height: 1.4; }
+.lec-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 12px; }
+.lec-play { -webkit-appearance: none; appearance: none; border: 0; width: 56px; height: 56px; border-radius: 50%; background: var(--key); color: var(--on-key); display: grid; place-items: center; flex: 0 0 auto; transition: transform .12s ease-out, background .15s ease-out; }
+.lec-play:active { transform: scale(.94); }
+.lec-play.playing { background: var(--accent); color: var(--on-accent); }
+.lec-skip { -webkit-appearance: none; appearance: none; border: 0; width: 48px; height: 48px; border-radius: 50%; background: var(--fill); color: var(--text); display: flex; align-items: center; justify-content: center; gap: 1px; font-size: 10px; font-weight: 800; transition: transform .12s ease-out; }
+.lec-skip:active { transform: scale(.94); }
+.lec-skip span { line-height: 1; padding-top: 2px; }
+.lec-progress-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.lec-seek { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; }
+.lec-seek::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(to right, var(--accent) 0 var(--pct, 0%), var(--fill) var(--pct, 0%) 100%); }
+.lec-seek::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); border: 3px solid var(--card); box-shadow: 0 0 0 1px var(--line); margin-top: -8px; }
+.lec-seek::-moz-range-track { height: 6px; border-radius: 999px; background: var(--fill); }
+.lec-seek::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--accent); }
+.lec-seek::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 3px solid var(--card); }
+.lec-time { flex: 0 0 auto; display: flex; gap: 4px; font-size: 11.5px; font-weight: 700; color: var(--quiet); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lec-time span + span::before { content: "/"; margin-right: 4px; color: var(--quiet); }
+.lec-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.lec-speed { display: inline-flex; gap: 2px; background: var(--fill); border-radius: 999px; padding: 3px; }
+.lec-speed button { -webkit-appearance: none; appearance: none; border: 0; background: transparent; color: var(--quiet); min-height: 44px; min-width: 44px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.lec-speed button.active { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.lec-script-btn { -webkit-appearance: none; appearance: none; border: 0; background: transparent; color: var(--accent-ink); font-weight: 700; font-size: 13px; min-height: 44px; padding: 0 8px; }
+.lec-steps { list-style: none; margin: 8px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+.lec-steps.hidden { display: none !important; }
+.lec-step { border-radius: var(--r-md); padding: 8px 10px; transition: background .15s ease-out; }
+.lec-step.active { background: var(--accent-soft); }
+.lec-step-label { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: var(--quiet); }
+.lec-step.active .lec-step-label { color: var(--accent-ink); }
+.lec-step-no { width: 18px; height: 18px; border-radius: 50%; background: var(--fill); color: var(--quiet); font-size: 10.5px; display: grid; place-items: center; flex: 0 0 18px; }
+.lec-step.active .lec-step-no { background: var(--accent); color: var(--on-accent); }
+.lec-step-text { margin: 4px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--text); }
+
 </style>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 </head>
 <body>
 <div id="shell">
@@ -687,7 +724,8 @@ sup, sub { font-size: .72em; line-height: 0; }
     profile: 'csat_v1_profile', game: 'csat_v1_game', daily: 'csat_v1_daily',
     bookmarks: 'csat_v1_bookmarks', cardsBm: 'csat_v1_card_bookmarks', cardStats: 'csat_v1_card_stats',
     cardWrong: 'csat_v1_card_wrong', mockHistory: 'csat_v1_mock_history', difficulty: 'csat_v1_difficulty',
-    subject: 'csat_v1_subject', subSubject: 'csat_v1_subsubject'
+    subject: 'csat_v1_subject', subSubject: 'csat_v1_subsubject',
+    lectureRate: 'csat_v1_lecture_rate'
   };
 
   /* ============================================================
@@ -851,6 +889,21 @@ sup, sub { font-size: .72em; line-height: 0; }
   var tickHandle = null;
   var battleTickHandle = null;
   var audioState = { playing: false, speed: 1.0, scriptOpen: false, itemId: null };
+
+  /* ── 온라인 강의형 음성 해설 (선생님 강의) 상태 ──
+     오디오는 페이지에 하나만 두고(lecAudio), 카드는 현재 상태를 읽어 그린다. */
+  var LECTURE_RATES = [0.8, 1.0, 1.2, 1.5];
+  var savedLectureRate = Number(lsGet(LS.lectureRate, 1));
+  var lectureState = {
+    itemId: null, playing: false, time: 0, duration: 0,
+    scriptOpen: false,
+    rate: LECTURE_RATES.indexOf(savedLectureRate) >= 0 ? savedLectureRate : 1.0
+  };
+  var lecAudio = new Audio();
+  lecAudio.id = 'lecAudio';
+  lecAudio.preload = 'metadata';
+  lecAudio.setAttribute('playsinline', '');
+  document.body.appendChild(lecAudio);
 
   function saveProfile() { lsSet(LS.profile, profile); }
   function saveGame() { lsSet(LS.game, game); }
@@ -1872,12 +1925,22 @@ sup, sub { font-size: .72em; line-height: 0; }
   /* ============================================================
    *  10. FOCUS — 공통 문항 렌더 · 오디오 · 퀴즈 · 모의고사 · 대결
    * ============================================================ */
+  function stopLecture(reset) {
+    try { lecAudio.pause(); } catch (e) { /* noop */ }
+    lectureState.playing = false;
+    if (reset) {
+      lectureState.itemId = null; lectureState.time = 0; lectureState.duration = 0;
+      try { lecAudio.removeAttribute('src'); } catch (e) { /* noop */ }
+    }
+    updateLectureDom();
+  }
   function stopSpeech() {
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* noop */ }
     var a = document.getElementById('lcAudio');
     if (a) { try { a.pause(); a.currentTime = 0; } catch (e) { /* noop */ } }
     audioState.playing = false;
     audioState.itemId = null;
+    stopLecture(true);
   }
   function speakerTag(sp) { return sp === 'W' ? '여' : sp === 'M' ? '남' : '안내'; }
 
@@ -1990,6 +2053,177 @@ sup, sub { font-size: .72em; line-height: 0; }
     '</details>';
   }
 
+  /* ---- 🎧 선생님 음성 해설 강의 (온라인 강의형 플레이어) ---- */
+  var LEC_ICON = '<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4.5" height="6.5" rx="1.8"/><rect x="16.5" y="13.5" width="4.5" height="6.5" rx="1.8"/></svg>';
+  var LEC_BACK_ICON = '<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6 5 12l6 6"/><path d="M19 6l-6 6 6 6"/></svg>';
+  var LEC_FWD_ICON = '<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6l6 6-6 6"/><path d="M5 6l6 6-6 6"/></svg>';
+
+  function lecturePlain(t) { return String(t || '').replace(/\[\[en\]\]/g, '').replace(/\[\[\/en\]\]/g, ''); }
+  function lectureItemById(id) { for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i]; return null; }
+  function lectureDurOf(item) {
+    if (item && item.lectureDurationSec) return Number(item.lectureDurationSec);
+    return Math.max(20, Math.round((item && item.lectureChars ? item.lectureChars : 500) / 6.2));
+  }
+  function lectureStepStarts(item) {
+    var segs = (item && item.lectureScript) || [];
+    var lens = segs.map(function (s) { return Math.max(1, lecturePlain(s.text).length); });
+    var total = lens.reduce(function (a, b) { return a + b; }, 0) || 1;
+    var out = [], acc = 0;
+    lens.forEach(function (n) { out.push(acc / total); acc += n; });
+    return out;
+  }
+  function lectureStepAt(item, time) {
+    var dur = lectureDurOf(item);
+    var fr = dur ? Math.max(0, Math.min(1, time / dur)) : 0;
+    var starts = lectureStepStarts(item), idx = 0;
+    for (var i = 0; i < starts.length; i++) if (fr + 1e-9 >= starts[i]) idx = i;
+    return idx;
+  }
+
+  function lectureCardHtml(item) {
+    if (!item || !item.lectureUrl || !item.lectureScript || !item.lectureScript.length) return '';
+    var active = lectureState.itemId === item.id;
+    var playing = active && lectureState.playing;
+    var dur = active && lectureState.duration ? lectureState.duration : lectureDurOf(item);
+    var time = active ? Math.min(lectureState.time || 0, dur) : 0;
+    var pct = dur ? Math.min(100, time / dur * 100) : 0;
+    var step = active ? lectureStepAt(item, time) : -1;
+    var steps = item.lectureScript.map(function (seg, i) {
+      return '<li class="lec-step' + (step === i ? ' active' : '') + '" data-lec-step="' + i + '">' +
+        '<span class="lec-step-label"><span class="lec-step-no">' + (i + 1) + '</span>' + esc(seg.label) + '</span>' +
+        '<p class="lec-step-text">' + esc(lecturePlain(seg.text)) + '</p></li>';
+    }).join('');
+    var rates = LECTURE_RATES.map(function (s) {
+      var on = Math.abs(lectureState.rate - s) < 1e-6;
+      return '<button class="' + (on ? 'active' : '') + '" data-act="lec-rate" data-arg="' + s + '" aria-pressed="' + on + '">' + s.toFixed(1) + 'x</button>';
+    }).join('');
+    return '<div class="lecture-card' + (playing ? ' playing' : '') + '" data-lec-id="' + esc(item.id) + '">' +
+      '<div class="lec-head">' +
+        '<span class="lec-badge" aria-hidden="true">' + LEC_ICON + '</span>' +
+        '<div class="grow"><div class="lec-title">선생님 음성 해설 강의</div>' +
+        '<div class="lec-sub">SunHi 선생님 · 약 ' + fmtSec(dur) + ' · 5단계</div></div>' +
+      '</div>' +
+      '<div class="lec-controls">' +
+        '<button class="lec-skip" data-act="lec-back" aria-label="10초 뒤로">' + LEC_BACK_ICON + '<span>10</span></button>' +
+        '<button class="lec-play' + (playing ? ' playing' : '') + '" data-act="lec-play" aria-label="' + (playing ? '강의 일시정지' : '강의 재생') + '">' + ic(playing ? 'pause' : 'play', 26) + '</button>' +
+        '<button class="lec-skip" data-act="lec-fwd" aria-label="10초 앞으로"><span>10</span>' + LEC_FWD_ICON + '</button>' +
+      '</div>' +
+      '<div class="lec-progress-row">' +
+        '<input class="lec-seek" type="range" min="0" max="1000" step="1" value="' + Math.round(pct * 10) + '" data-act="lec-seek" aria-label="강의 재생 위치" style="--pct:' + pct.toFixed(1) + '%">' +
+        '<div class="lec-time"><span data-lec-cur>' + fmtSec(time) + '</span><span data-lec-dur>' + fmtSec(dur) + '</span></div>' +
+      '</div>' +
+      '<div class="lec-bottom">' +
+        '<div class="lec-speed" role="group" aria-label="강의 재생 속도">' + rates + '</div>' +
+        '<button class="lec-script-btn" data-act="lec-script" aria-expanded="' + (lectureState.scriptOpen ? 'true' : 'false') + '">' + (lectureState.scriptOpen ? '강의 대본 접기' : '강의 대본 보기') + '</button>' +
+      '</div>' +
+      '<ol class="lec-steps' + (lectureState.scriptOpen ? '' : ' hidden') + '">' + steps + '</ol>' +
+    '</div>';
+  }
+
+  function updateLectureDom() {
+    var cards = document.querySelectorAll('.lecture-card');
+    for (var c = 0; c < cards.length; c++) {
+      var card = cards[c];
+      var id = card.getAttribute('data-lec-id');
+      var item = lectureItemById(id);
+      if (!item) continue;
+      var active = lectureState.itemId === id;
+      var playing = active && lectureState.playing;
+      card.classList.toggle('playing', playing);
+      var pb = card.querySelector('[data-act="lec-play"]');
+      if (pb) {
+        pb.classList.toggle('playing', playing);
+        pb.innerHTML = ic(playing ? 'pause' : 'play', 26);
+        pb.setAttribute('aria-label', playing ? '강의 일시정지' : '강의 재생');
+      }
+      var dur = active && lectureState.duration ? lectureState.duration : lectureDurOf(item);
+      var time = active ? Math.max(0, Math.min(lectureState.time || 0, dur)) : 0;
+      var pct = dur ? Math.min(100, time / dur * 100) : 0;
+      var seek = card.querySelector('.lec-seek');
+      if (seek) { seek.value = String(Math.round(pct * 10)); seek.style.setProperty('--pct', pct.toFixed(1) + '%'); }
+      var cur = card.querySelector('[data-lec-cur]'); if (cur) cur.textContent = fmtSec(time);
+      var dl = card.querySelector('[data-lec-dur]'); if (dl) dl.textContent = fmtSec(dur);
+      var rateBtns = card.querySelectorAll('[data-act="lec-rate"]');
+      for (var r = 0; r < rateBtns.length; r++) {
+        var on = Math.abs(Number(rateBtns[r].dataset.arg) - lectureState.rate) < 1e-6;
+        rateBtns[r].classList.toggle('active', on);
+        rateBtns[r].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      var sb = card.querySelector('[data-act="lec-script"]');
+      if (sb) { sb.textContent = lectureState.scriptOpen ? '강의 대본 접기' : '강의 대본 보기'; sb.setAttribute('aria-expanded', lectureState.scriptOpen ? 'true' : 'false'); }
+      var steps = card.querySelector('.lec-steps');
+      if (steps) steps.classList.toggle('hidden', !lectureState.scriptOpen);
+      var step = active ? lectureStepAt(item, time) : -1;
+      var lis = card.querySelectorAll('.lec-step');
+      for (var s = 0; s < lis.length; s++) lis[s].classList.toggle('active', Number(lis[s].dataset.lecStep) === step);
+    }
+  }
+
+  function lecturePrepare(item) {
+    if (!item || !item.lectureUrl) return false;
+    if (lectureState.itemId !== item.id) {
+      try { lecAudio.pause(); } catch (e) { /* noop */ }
+      lectureState.itemId = item.id;
+      lectureState.time = 0;
+      lectureState.duration = item.lectureDurationSec || 0;
+      lectureState.playing = false;
+      lecAudio.src = item.lectureUrl;
+      try { lecAudio.playbackRate = lectureState.rate; }
+      catch (e) { /* noop */ }
+      try { lecAudio.load(); } catch (e) { /* noop */ }
+    }
+    return true;
+  }
+
+  function lectureTogglePlay(cardId) {
+    var item = lectureItemById(cardId);
+    if (!item || !lecturePrepare(item)) { toast('이 문항에는 강의 음성이 없어요.'); return; }
+    if (!lecAudio.paused && lectureState.playing) {
+      try { lecAudio.pause(); } catch (e) { /* noop */ }
+      lectureState.playing = false;
+    } else {
+      try {
+        lecAudio.playbackRate = lectureState.rate;
+        var pr = lecAudio.play();
+        if (pr && pr.catch) pr.catch(function () { lectureState.playing = false; updateLectureDom(); });
+        lectureState.playing = true;
+      } catch (e) { toast('강의 음성을 재생할 수 없어요.'); lectureState.playing = false; }
+    }
+    updateLectureDom();
+  }
+  function lectureSeekBy(cardId, delta) {
+    if (lectureState.itemId !== cardId) {
+      var item = lectureItemById(cardId);
+      if (!item || !lecturePrepare(item)) return;
+    }
+    var dur = lectureState.duration || lectureDurOf(lectureItemById(cardId));
+    var base = (lecAudio && !isNaN(lecAudio.currentTime) && lecAudio.currentTime > 0) ? lecAudio.currentTime : (lectureState.time || 0);
+    var to = Math.max(0, Math.min(dur, base + delta));
+    try { if (isFinite(lecAudio.duration)) lecAudio.currentTime = to; } catch (e) { /* noop */ }
+    lectureState.time = to;
+    updateLectureDom();
+  }
+  function lectureSeekTo(cardId, ratio) {
+    if (lectureState.itemId !== cardId) return;
+    var dur = lectureState.duration || lectureDurOf(lectureItemById(cardId));
+    var to = Math.max(0, Math.min(dur, (Number(ratio) || 0) * dur));
+    try { if (isFinite(lecAudio.duration)) lecAudio.currentTime = to; } catch (e) { /* noop */ }
+    lectureState.time = to;
+    updateLectureDom();
+  }
+  function lectureSetRate(v) {
+    var r = Number(v);
+    if (LECTURE_RATES.indexOf(r) < 0) r = 1.0;
+    lectureState.rate = r;
+    lsSet(LS.lectureRate, r);
+    try { lecAudio.playbackRate = r; } catch (e) { /* noop */ }
+    updateLectureDom();
+  }
+  function lectureToggleScript() {
+    lectureState.scriptOpen = !lectureState.scriptOpen;
+    updateLectureDom();
+  }
+
   function feedbackHtml(item, chosenKey) {
     var ok = chosenKey === item.answer;
     var ansText = (item.choices.find(function (c) { return c.key === item.answer; }) || {}).text || '';
@@ -1997,6 +2231,7 @@ sup, sub { font-size: .72em; line-height: 0; }
       '<div class="fb-head"><span class="state-tag ' + (ok ? 'ok' : 'bad') + '">' + (ok ? ic('check', 14) + ' 정답' : ic('x', 14) + ' 오답') + '</span>' +
       '<span class="fb-answer">정답 ' + item.answer + '. ' + ansText + '</span></div>' +
       '<div class="fb-reason">' + (item.answerReason || '') + '</div>' +
+      lectureCardHtml(item) +
       explanationBlockHtml(item, chosenKey) +
     '</div>';
   }
@@ -2341,6 +2576,7 @@ sup, sub { font-size: .72em; line-height: 0; }
         '<div class="ri-stem">' + it.stem + '</div>' +
         '<div class="ri-ans"><span class="bad">내 답: ' + (w.chosen ? w.chosen + '. ' + (it.choices.find(function (c) { return c.key === w.chosen; }) || {}).text : '선택 안 함') + '</span><span class="ok">정답: ' + it.answer + '. ' + (it.choices.find(function (c) { return c.key === it.answer; }) || {}).text + '</span></div>' +
         '<div class="small" style="margin-top:8px;font-weight:600">' + (it.answerReason || '') + '</div>' +
+        lectureCardHtml(it) +
         explanationBlockHtml(it, w.chosen) +
       '</div>';
     }).join('') : '<div class="empty">틀린 문항이 없어요. 완벽해요!</div>';
@@ -2548,7 +2784,7 @@ sup, sub { font-size: .72em; line-height: 0; }
           var chosen = battle.answers[battle.items.indexOf(it)];
           return '<div class="review-item" style="margin-top:8px"><div class="ri-stem">' + it.stem + '</div>' +
             '<div class="ri-ans"><span class="bad">내 답: ' + (chosen || '시간 초과') + '</span><span class="ok">정답: ' + it.answer + '. ' + (it.choices.find(function (c) { return c.key === it.answer; }) || {}).text + '</span></div>' +
-            '<div class="small" style="margin-top:6px">' + (it.answerReason || '') + '</div>' + explanationBlockHtml(it, chosen) + '</div>';
+            '<div class="small" style="margin-top:6px">' + (it.answerReason || '') + '</div>' + lectureCardHtml(it) + explanationBlockHtml(it, chosen) + '</div>';
         }).join('') : '') +
       '</div>' +
       '<div class="focus-footer"><button class="btn" data-act="battle-to-rank" data-id="nation">전국 등수 보기</button><button class="btn btn-primary" data-act="battle-start">다시 대결</button></div>' +
@@ -2728,6 +2964,14 @@ sup, sub { font-size: .72em; line-height: 0; }
       }
       case 'toggle-script': audioState.scriptOpen = !audioState.scriptOpen; updateAudioDom(); break;
 
+      /* lecture — 선생님 음성 해설 강의 */
+      case 'lec-play': { var lc = el.closest('.lecture-card'); lectureTogglePlay(lc ? lc.getAttribute('data-lec-id') : ''); break; }
+      case 'lec-back': { var lcb = el.closest('.lecture-card'); lectureSeekBy(lcb ? lcb.getAttribute('data-lec-id') : '', -10); break; }
+      case 'lec-fwd': { var lcf = el.closest('.lecture-card'); lectureSeekBy(lcf ? lcf.getAttribute('data-lec-id') : '', 10); break; }
+      case 'lec-rate': lectureSetRate(arg); break;
+      case 'lec-script': lectureToggleScript(); break;
+      case 'lec-seek': break;
+
       /* battle */
       case 'battle-start': startBattle(); break;
       case 'battle-choose': battleChoose(id); break;
@@ -2739,6 +2983,11 @@ sup, sub { font-size: .72em; line-height: 0; }
   });
 
   document.addEventListener('input', function (e) {
+    if (e.target && e.target.dataset && e.target.dataset.act === 'lec-seek') {
+      var lcard = e.target.closest ? e.target.closest('.lecture-card') : null;
+      if (lcard) lectureSeekTo(lcard.getAttribute('data-lec-id'), Number(e.target.value) / 1000);
+      return;
+    }
     var el = e.target.closest('[data-field]');
     if (!el) return;
     var f = el.dataset.field;
@@ -2758,6 +3007,29 @@ sup, sub { font-size: .72em; line-height: 0; }
   document.addEventListener('ended', function (e) {
     if (e.target && e.target.id === 'lcAudio') { audioState.playing = false; audioState.itemId = null; updateAudioDom(); }
   }, true);
+
+  /* 선생님 강의 오디오 이벤트 — 상태를 lectureState에 반영하고 카드를 갱신한다 */
+  lecAudio.addEventListener('timeupdate', function () {
+    if (!lectureState.itemId) return;
+    lectureState.time = lecAudio.currentTime || 0;
+    if (isFinite(lecAudio.duration) && lecAudio.duration > 0) lectureState.duration = lecAudio.duration;
+    updateLectureDom();
+  });
+  lecAudio.addEventListener('loadedmetadata', function () {
+    if (lectureState.itemId && isFinite(lecAudio.duration) && lecAudio.duration > 0) {
+      lectureState.duration = lecAudio.duration;
+      updateLectureDom();
+    }
+  });
+  lecAudio.addEventListener('play', function () { lectureState.playing = true; updateLectureDom(); });
+  lecAudio.addEventListener('pause', function () { lectureState.playing = false; updateLectureDom(); });
+  lecAudio.addEventListener('ended', function () {
+    lectureState.playing = false;
+    lectureState.time = lectureState.duration || lectureState.time;
+    updateLectureDom();
+  });
+  lecAudio.addEventListener('error', function () { lectureState.playing = false; updateLectureDom(); });
+  lecAudio.playbackRate = lectureState.rate;
 
   /* ============================================================
    *  15. init
