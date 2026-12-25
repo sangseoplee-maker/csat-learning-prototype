@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F5F6F8">
-<title>수능 학습 프로토타입</title>
+<title>수능자판기</title>
 <style>
 :root {
   --ground: #F5F6F8; --card: #FFFFFF; --fill: #F1F3F6; --fill-strong: #E7EAF0;
@@ -642,7 +642,7 @@ sup, sub { font-size: .72em; line-height: 0; }
 <body>
 <div id="shell">
   <header class="topbar">
-    <div class="brand">수능 학습 <span class="proto">프로토타입</span></div>
+    <div class="brand">수능자판기</div>
     <div class="top-stats" id="topStats"></div>
   </header>
   <nav class="subject-bar" id="subjectBar" aria-label="과목 선택"></nav>
@@ -1169,14 +1169,14 @@ sup, sub { font-size: .72em; line-height: 0; }
       '<div class="section-head"><h2>약점 Top 1</h2><span class="sub">고치면 오르는 점수 순</span></div>' +
       '<section class="card">' + weakCardHtml(ui.subject) + '</section>' +
 
-      '<div class="section-head"><h2>오늘의 대결</h2><span class="sub">프로토타입 AI 라이벌 데모</span></div>' +
+      '<div class="section-head"><h2>오늘의 대결</h2><span class="sub">수능자판기 AI 라이벌 데모</span></div>' +
       '<section class="card">' +
         '<div class="weak-card"><div class="grow"><div class="k">5문항 스피드 대결 · 1:1</div><div class="v">개념·기출 5문항으로 실력을 겨뤄보세요</div>' +
         '<div class="small muted">Elo 레이팅 ' + (game.rating || 1000) + ' · 승률 ' + (function () { var b = (game.wins || 0) + (game.losses || 0) + (game.draws || 0); return b ? Math.round((game.wins || 0) / b * 100) + '%' : '—'; })() + '</div></div>' +
         '<button class="btn btn-sm" data-act="go-battle">대결 보기</button></div>' +
       '</section>' +
 
-      '<p class="tiny faint" style="margin:18px 2px 0">프로토타입 · 자체 출제 ' + srcCounts.original + '문항 + 평가원 기출 ' + srcCounts.past + '문항 · 추정 표준점수·등수는 공식 성적이 아닌 참고용입니다.</p>';
+      '<p class="tiny faint" style="margin:18px 2px 0">수능자판기 · 자체 출제 ' + srcCounts.original + '문항 + 평가원 기출 ' + srcCounts.past + '문항 · 추정 표준점수·등수는 공식 성적이 아닌 참고용입니다.</p>';
   }
 
   /* ============================================================
@@ -1335,7 +1335,7 @@ sup, sub { font-size: .72em; line-height: 0; }
           '난이도: ' + esc(lvlNames) +
         '</div>' +
         (meta.notices && meta.notices.length ? '<div class="notice-box" style="margin-top:10px">' + meta.notices.map(esc).join('<br>') + '</div>' : '') +
-        '<p class="tiny faint" style="margin:10px 2px 0">프로토타입 샘플 은행은 풀셋 30문항(과목당 6문항)·과목 단독 최대 8문항이에요. 실제 수능 문항 수(국어·영어 45, 수학 30)는 정식 앱에서 확장됩니다.</p>' +
+        '<p class="tiny faint" style="margin:10px 2px 0">수능자판기 문제은행은 풀셋 30문항(과목당 6문항)·과목 단독 최대 8문항이에요. 실제 수능 문항 수(국어·영어 45, 수학 30) 구성은 정식 앱에서 확장됩니다.</p>' +
         '<button class="btn btn-accent btn-big" style="margin-top:12px" data-act="mock-start"' + (meta.count === 0 ? ' disabled' : '') + '>모의고사 시작</button>' +
         normsDetailsHtml() +
       '</section>' +
@@ -1756,7 +1756,7 @@ sup, sub { font-size: .72em; line-height: 0; }
         '<div class="row between" style="gap:10px"><div class="small muted grow">학습 기록·XP·복습 대기열·북마크·모의고사 기록·난이도 설정을 모두 삭제합니다.</div><button class="btn btn-sm btn-ghost" data-act="reset-open">진행 초기화</button></div>' +
       '</section>' +
 
-      '<div style="margin-top:16px"><a class="prompt-link" href="prompt:수능 학습 프로토타입 기준으로 실제 앱 프로젝트랑 문제은행 확장(기출·자체 출제) 방향 잡아줘">' +
+      '<div style="margin-top:16px"><a class="prompt-link" href="prompt:수능자판기 기준으로 실제 앱 프로젝트랑 문제은행 확장(기출·자체 출제) 방향 잡아줘">' +
         '<span>실제 앱 프로젝트·문제은행 확장 방향 잡기<small>탭하면 이 내용을 메시지로 보낼 수 있어요</small></span><span class="arrow">→</span></a></div>';
   }
 
@@ -1819,7 +1819,7 @@ sup, sub { font-size: .72em; line-height: 0; }
     var scope = ui.subject === 'all' ? '전 과목 혼합' : (SUBJECT_LABEL[ui.subject] + (ss ? ' · ' + subSubjectLabelOf(ss) : ''));
     var bCount = ss ? Math.min(5, ITEMS.filter(function (it) { return itemSubject(it) === ui.subject && itemSubSubject(it) === ss; }).length) : 5;
     return '' +
-      '<div class="notice-box" style="margin-bottom:12px">프로토타입에서는 AI 라이벌과 대결해요. 정식 앱에서는 비슷한 실력의 사용자와 비동기 대결, 친구 도전장, 실시간 1:1 대결로 이어져요.</div>' +
+      '<div class="notice-box" style="margin-bottom:12px">수능자판기에서는 AI 라이벌과 대결해요. 정식 앱에서는 비슷한 실력의 사용자와 비동기 대결, 친구 도전장, 실시간 1:1 대결로 이어져요.</div>' +
       '<section class="card battle-card">' +
         '<div class="row between"><h3>' + bCount + '문항 스피드 대결</h3><span class="state-tag warn">' + bCount + '문항 · 15초</span></div>' +
         '<div class="small muted">개념·기출 ' + bCount + '문항 동일 세트로 1:1 승부! 문제당 15초, 정답 수가 많으면 승리. 비기면 무승부.</div>' +
@@ -1908,7 +1908,7 @@ sup, sub { font-size: .72em; line-height: 0; }
         '<span class="small muted">내 순위 <b style="color:var(--text)">' + me.rank + '위</b> / ' + rows.length + '명</span>' +
       '</div>' +
       '<section class="card">' + b.podium + '<div style="margin-top:10px">' + b.rest + '</div></section>' +
-      '<p class="tiny faint" style="margin:10px 2px 0">주간 노력 리그: 이번 주 획득 포인트(프로토타입은 주간 XP) 기준 · 데모 랭커 데이터예요.</p>';
+      '<p class="tiny faint" style="margin:10px 2px 0">주간 노력 리그: 이번 주 획득 포인트(수능자판기는 주간 XP) 기준 · 데모 랭커 데이터예요.</p>';
   }
 
   function renderFriendBoard() {
@@ -1917,7 +1917,7 @@ sup, sub { font-size: .72em; line-height: 0; }
         '<div class="empty" style="padding:20px 8px">' +
           '<b style="color:var(--text);font-size:15px">친구 순위 · 도전장</b><br>' +
           '정식 출시에서 카카오톡 초대 링크로 친구와 같은 세트를 풀고<br>실력·노력 순위를 함께 비교할 수 있어요.<br>' +
-          '<span class="tiny faint">(프로토타입에서는 친구 기능이 열려 있지 않아요)</span>' +
+          '<span class="tiny faint">(수능자판기에서는 친구 기능이 열려 있지 않아요)</span>' +
         '</div>' +
       '</section>';
   }
@@ -2570,7 +2570,7 @@ sup, sub { font-size: .72em; line-height: 0; }
     }).join('');
     var wrongHtml = r.wrong.length ? r.wrong.map(function (w) {
       var it = w.item;
-      return '<div class="review-item">' +
+      return '<div class="review-item" data-item-id="' + esc(it.id) + '">' +
         '<div class="row wrap" style="gap:6px">' + subjectBadge(it) + stars(it.difficulty) + sourceBadge(it) + '</div>' +
         (it.visualSvg ? '<div style="margin-top:8px">' + it.visualSvg + '</div>' : '') +
         '<div class="ri-stem">' + it.stem + '</div>' +
