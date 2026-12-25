@@ -570,7 +570,7 @@ sup, sub { font-size: .72em; line-height: 0; }
 .subsub-bar.hidden { display: none !important; }
 .subsub-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 2px 6px; }
 .subsub-title { font-size: 12px; font-weight: 800; color: var(--quiet); letter-spacing: .01em; }
-.subsub-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.subsub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .subsub-chip {
   -webkit-appearance: none; appearance: none; border: 1px solid transparent; min-height: 44px; min-width: 0;
   border-radius: 12px; background: var(--fill); color: var(--text); font-size: 12.5px; font-weight: 700;
@@ -580,6 +580,17 @@ sup, sub { font-size: .72em; line-height: 0; }
 .subsub-chip:active { transform: scale(.97); }
 .subsub-chip.active { background: var(--key); color: var(--on-key); }
 .subsub-badge { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+.align-badge { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 8px; font-size: 11px; font-weight: 800; white-space: nowrap; border: 1px solid transparent; }
+.align-badge.core { background: var(--accent-soft); color: var(--accent-ink); }
+.align-badge.extended { background: var(--fill); color: var(--text); }
+.align-badge.legacy_only { background: transparent; color: var(--text); border-color: var(--line); }
+.legacy-badge { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 8px; background: var(--fill); color: var(--quiet); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.pts-badge { display: inline-flex; align-items: center; height: 24px; padding: 0 7px; border-radius: 8px; background: var(--fill); color: var(--text); font-size: 11px; font-weight: 800; white-space: nowrap; }
+.unit-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 10px 2px 6px; }
+.unit-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.unit-chip { -webkit-appearance: none; appearance: none; border: 1px solid transparent; min-height: 44px; border-radius: 12px; background: var(--fill); color: var(--text); font-size: 12px; font-weight: 700; padding: 0 10px; white-space: nowrap; transition: transform .12s ease-out, background .15s ease-out, color .15s ease-out; }
+.unit-chip:active { transform: scale(.97); }
+.unit-chip.active { background: var(--key); color: var(--on-key); }
 .scope-note { background: var(--accent-soft); color: var(--accent-ink); border-radius: var(--r-md); padding: 10px 12px; font-size: 12.5px; line-height: 1.5; margin: 0 0 12px; }
 .ss-grid { display: flex; flex-direction: column; }
 .ss-row { -webkit-appearance: none; appearance: none; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 6px 2px; background: transparent; border: 0; border-top: 1px solid var(--line); text-align: left; color: var(--text); }
@@ -592,7 +603,7 @@ sup, sub { font-size: .72em; line-height: 0; }
 
 @media (min-width: 900px) {
   .subsub-bar { max-width: 1040px; padding: 0 24px 10px; }
-  .subsub-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .subsub-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 359px) {
   .subsub-grid { gap: 4px; }
@@ -676,18 +687,30 @@ sup, sub { font-size: .72em; line-height: 0; }
   }
 
   var SUBJECT_ORDER = ['korean', 'english', 'math', 'science', 'social'];
-  var SUBJECT_LABEL = { korean: '국어', english: '영어', math: '수학', science: '과탐', social: '사탐' };
+  var SUBJECT_LABEL = { korean: '국어', english: '영어', math: '수학', science: '통합과학', social: '통합사회' };
   var SUBSUBJECTS = (S && S.SUBSUBJECTS) || {};
   var SUBSUBJECT_LABEL = (S && S.SUBSUBJECT_LABEL) || {};
+  var UNITS = (S && S.UNITS) || {};
   var SUBJECT_DESC = {
-    korean: '독서 · 문학 · 화법과 작문 · 언어와 매체',
-    english: '듣기 · 빈칸 추론 · 문장 삽입 · 주제 · 어법',
-    math: '수학I · 수학II · 확률과 통계 · 미적분',
-    science: '물리학I·II · 화학I·II · 생명과학I·II · 지구과학I·II',
-    social: '생활과 윤리 · 윤리와 사상 · 한국지리 · 세계지리 · 동아시아사 · 세계사 · 경제 · 정치와 법 · 사회·문화'
+    korean: '화법과 언어 · 독서와 작문 · 문학',
+    english: '영어Ⅰ · 영어Ⅱ (듣기 · 빈칸 추론 · 문장 삽입 · 주제 · 어법)',
+    math: '대수 · 미적분Ⅰ · 확률과 통계',
+    science: '통합과학1·2 — 과학의 기초 · 물질과 규칙성 · 시스템과 상호작용 · 변화와 다양성 · 환경과 에너지 · 과학과 미래 사회',
+    social: '통합사회1·2 — 통합적 관점 · 인간, 사회, 환경과 행복 · 자연환경과 인간 · 문화와 다양성 · 생활공간과 사회 · 인권보장과 헌법 · 사회정의와 불평등 · 시장경제와 지속가능발전 · 세계화와 평화 · 미래와 지속가능한 삶'
   };
+  var ALIGNMENT_LABEL = { core: '2028 핵심', extended: '2028 연계·확장', legacy_only: '심화(기존 선택)' };
   function subSubjectList(subject) { return SUBSUBJECTS[subject] || []; }
   function subSubjectLabelOf(key) { return !key || key === 'all' ? '' : (SUBSUBJECT_LABEL[key] || key); }
+  function unitChipList(subsubjectKey) { return UNITS[subsubjectKey] || []; }
+  function unitLabelOf(code) {
+    if (!code || code === 'all') return '';
+    var ks = Object.keys(UNITS);
+    for (var i = 0; i < ks.length; i++) {
+      var arr = UNITS[ks[i]];
+      for (var j = 0; j < arr.length; j++) if (arr[j].code === code) return arr[j].label;
+    }
+    return code;
+  }
   var TABS = [
     { id: 'home', label: '오늘', icon: 'home' },
     { id: 'test', label: '테스트', icon: 'test' },
@@ -724,7 +747,7 @@ sup, sub { font-size: .72em; line-height: 0; }
     profile: 'csat_v1_profile', game: 'csat_v1_game', daily: 'csat_v1_daily',
     bookmarks: 'csat_v1_bookmarks', cardsBm: 'csat_v1_card_bookmarks', cardStats: 'csat_v1_card_stats',
     cardWrong: 'csat_v1_card_wrong', mockHistory: 'csat_v1_mock_history', difficulty: 'csat_v1_difficulty',
-    subject: 'csat_v1_subject', subSubject: 'csat_v1_subsubject',
+    subject: 'csat_v1_subject', subSubject: 'csat_v1_subsubject', unitCode: 'csat_v1_unit',
     lectureRate: 'csat_v1_lecture_rate'
   };
 
@@ -773,7 +796,8 @@ sup, sub { font-size: .72em; line-height: 0; }
 
   function subjectLabel(id) { return SUBJECT_LABEL[id] || id; }
   function itemSubject(it) { return it.subject || 'korean'; }
-  function unitName(it) { return it.unit || it.unitCode || ''; }
+  function unitName(it) { return it.unitLabel || it.unit || it.unitCode || ''; }
+  function detailUnit(it) { return it.unit || ''; }
   function itemSubSubject(it) { return (it && it.subSubject) || null; }
   function itemSubSubjectLabel(it) { return itemSubSubject(it) ? (it.subSubjectLabel || subSubjectLabelOf(it.subSubject)) : ''; }
   function unitFull(it) { var ss = itemSubSubjectLabel(it); return ss ? (ss + ' · ' + unitName(it)) : unitName(it); }
@@ -811,9 +835,19 @@ sup, sub { font-size: .72em; line-height: 0; }
     var label = subjectLabel(itemSubject(item));
     var ss = itemSubSubjectLabel(item);
     if (!ss) return '<span class="part-badge">' + esc(label) + ' · ' + esc(unitName(item)) + '</span>';
-    return '<span class="part-badge">' + esc(label) + '</span>' +
+    var out = '<span class="part-badge">' + esc(label) + '</span>' +
       '<span class="subsub-badge">' + esc(ss) + '</span>' +
       '<span class="part-badge">' + esc(unitName(item)) + '</span>';
+    if (item.alignment) {
+      out += '<span class="align-badge ' + esc(item.alignment) + '" title="' + esc('2028 개편 체계 핵심도: ' + (ALIGNMENT_LABEL[item.alignment] || item.alignment) + (item.legacySubject ? ' · 기존 선택과목 ' + item.legacySubject : '')) + '">' + esc(ALIGNMENT_LABEL[item.alignment] || item.alignment) + '</span>';
+    }
+    if (item.legacySubject) {
+      out += '<span class="legacy-badge" title="' + esc('기존 선택과목(' + (item.legacySubsubject || '') + ') — 과거 기출·심화 참고용') + '">기존 ' + esc(item.legacySubject) + '</span>';
+    }
+    if (item.points != null) {
+      out += '<span class="pts-badge">' + esc(String(item.points).replace(/\.0$/, '')) + '점</span>';
+    }
+    return out;
   }
 
   /* icons (inline minimal line set) */
@@ -867,17 +901,22 @@ sup, sub { font-size: .72em; line-height: 0; }
     tab: (function () { var t = sessionStorage.getItem('csat_v1_tab'); return TABS.some(function (x) { return x.id === t; }) ? t : 'home'; })(),
     subject: (function () { var s = lsGet(LS.subject, 'all'); return (s === 'all' || SUBJECT_ORDER.indexOf(s) >= 0) ? s : 'all'; })(),
     subSubject: (function () { var x = lsGet(LS.subSubject, 'all'); return (typeof x === 'string' && x) ? x : 'all'; })(),
+    unitCode: (function () { var x = lsGet(LS.unitCode, 'all'); return (typeof x === 'string' && x) ? x : 'all'; })(),
     testSub: 'mock', reviewSub: 'wrong', rankSub: 'battle', rankMetric: 'score',
     bankQuery: '', bankDiff: 'all', bankSource: 'all', bankBookmarkOnly: false,
     cardQuery: '', cardBookmarkOnly: false,
     mock: { mode: 'full', subject: 'korean', subSubject: 'all', fullCount: 30, subjectCount: 5, sourceFilter: 'all', timer: true, reveal: 'immediate' },
     flipped: {}
   };
-  // 저장된 세부과목이 현재 과목에 속하지 않으면 초기화
+  // 저장된 세부과목·단원이 현재 과목에 속하지 않으면 초기화
   (function () {
     if (ui.subSubject !== 'all') {
       var ok = subSubjectList(ui.subject).some(function (x) { return x.key === ui.subSubject; });
       if (!ok) ui.subSubject = 'all';
+    }
+    if (ui.unitCode !== 'all') {
+      var uok = ui.subSubject !== 'all' && unitChipList(ui.subSubject).some(function (u) { return u.code === ui.unitCode; });
+      if (!uok) ui.unitCode = 'all';
     }
   })();
   if (!sessionStorage.getItem('csat_v1_tab')) sessionStorage.setItem('csat_v1_tab', ui.tab);
@@ -916,6 +955,7 @@ sup, sub { font-size: .72em; line-height: 0; }
   function saveDifficulty() { lsSet(LS.difficulty, difficulties); }
   function saveSubject() { lsSet(LS.subject, ui.subject); }
   function saveSubSubject() { lsSet(LS.subSubject, ui.subSubject); }
+  function saveUnitCode() { lsSet(LS.unitCode, ui.unitCode); }
 
   /* ============================================================
    *  3. toast / sheet / game helpers
@@ -1011,13 +1051,24 @@ sup, sub { font-size: .72em; line-height: 0; }
     if (!list.length) { el.classList.add('hidden'); el.innerHTML = ''; return; }
     el.classList.remove('hidden');
     var chips = [{ key: 'all', label: '전체' }].concat(list);
+    var units = ui.subSubject !== 'all' ? unitChipList(ui.subSubject) : [];
+    var unitHtml = '';
+    if (units.length) {
+      unitHtml = '<div class="unit-head"><span class="subsub-title">' + esc(subSubjectLabelOf(ui.subSubject)) + ' 단원</span>' +
+        '<span class="tiny muted">' + units.length + '개 단원 · 고르면 그 단원만</span></div>' +
+        '<div class="unit-grid" role="group" aria-label="' + esc(subSubjectLabelOf(ui.subSubject)) + ' 단원 선택">' +
+        [{ code: 'all', label: '전체 단원' }].concat(units).map(function (u) {
+          var on = ui.unitCode === u.code;
+          return '<button class="unit-chip' + (on ? ' active' : '') + '" data-act="unit" data-id="' + esc(u.code) + '" aria-pressed="' + on + '">' + esc(u.label) + '</button>';
+        }).join('') + '</div>';
+    }
     el.innerHTML = '<div class="subsub-head"><span class="subsub-title">' + esc(SUBJECT_LABEL[ui.subject]) + ' 세부과목</span>' +
       '<span class="tiny muted">' + list.length + '개 과목 · 고르면 아래 목록과 출제 범위가 바뀌어요</span></div>' +
       '<div class="subsub-grid" role="group" aria-label="' + esc(SUBJECT_LABEL[ui.subject]) + ' 세부과목 선택">' +
       chips.map(function (x) {
         var on = ui.subSubject === x.key;
         return '<button class="subsub-chip' + (on ? ' active' : '') + '" data-act="subsubject" data-id="' + esc(x.key) + '" aria-pressed="' + on + '">' + esc(x.label) + '</button>';
-      }).join('') + '</div>';
+      }).join('') + '</div>' + unitHtml;
   }
   function setSubject(id) {
     if (id !== 'all' && SUBJECT_ORDER.indexOf(id) < 0) id = 'all';
@@ -1025,25 +1076,46 @@ sup, sub { font-size: .72em; line-height: 0; }
     if (ui.subSubject !== 'all' && !subSubjectList(id).some(function (x) { return x.key === ui.subSubject; })) {
       ui.subSubject = 'all'; saveSubSubject();
     }
+    if (ui.unitCode !== 'all' && (ui.subSubject === 'all' || !unitChipList(ui.subSubject).some(function (u) { return u.code === ui.unitCode; }))) {
+      ui.unitCode = 'all'; saveUnitCode();
+    }
     renderSubjectBar(); renderSubSubjectBar(); renderView(); window.scrollTo(0, 0);
   }
   function setSubSubject(key) {
     if (key !== 'all' && !subSubjectList(ui.subject).some(function (x) { return x.key === key; })) key = 'all';
     ui.subSubject = key; saveSubSubject();
+    if (ui.unitCode !== 'all' && (key === 'all' || !unitChipList(key).some(function (u) { return u.code === ui.unitCode; }))) {
+      ui.unitCode = 'all'; saveUnitCode();
+    }
+    renderSubSubjectBar(); renderView(); window.scrollTo(0, 0);
+  }
+  function setUnit(code) {
+    var units = ui.subSubject !== 'all' ? unitChipList(ui.subSubject) : [];
+    if (code !== 'all' && !units.some(function (u) { return u.code === code; })) code = 'all';
+    ui.unitCode = code; saveUnitCode();
     renderSubSubjectBar(); renderView(); window.scrollTo(0, 0);
   }
   function activeSubSubject() {
     if (ui.subSubject && ui.subSubject !== 'all' && subSubjectList(ui.subject).some(function (x) { return x.key === ui.subSubject; })) return ui.subSubject;
     return null;
   }
+  function activeUnitCode() {
+    if (!activeSubSubject()) return null;
+    if (!ui.unitCode || ui.unitCode === 'all') return null;
+    return unitChipList(ui.subSubject).some(function (u) { return u.code === ui.unitCode; }) ? ui.unitCode : null;
+  }
   function subSubjectMatches(it) {
     var ss = activeSubSubject();
-    return !ss || itemSubSubject(it) === ss;
+    if (ss && itemSubSubject(it) !== ss) return false;
+    var uc = activeUnitCode();
+    if (uc && (it.unitCode || null) !== uc) return false;
+    return true;
   }
   function scopeText() {
     if (ui.subject === 'all') return '전 과목 종합';
     var ss = activeSubSubject();
-    return SUBJECT_LABEL[ui.subject] + (ss ? ' · ' + subSubjectLabelOf(ss) : '');
+    var uc = activeUnitCode();
+    return SUBJECT_LABEL[ui.subject] + (ss ? ' · ' + subSubjectLabelOf(ss) : '') + (uc ? ' · ' + unitLabelOf(uc) : '');
   }
   function renderTabbar() {
     var el = document.getElementById('tabbar');
@@ -1207,7 +1279,7 @@ sup, sub { font-size: .72em; line-height: 0; }
       '<b>국어</b> 표준점수 최고점 평균 ' + k.topScoreMean + '점 (' + k.topScoreMin + '~' + k.topScoreMax + ') · 1등급 컷 평균 ' + k.grade1CutMean + '점<br>' +
       '<b>수학</b> 표준점수 최고점 평균 ' + m.topScoreMean + '점 (' + m.topScoreMin + '~' + m.topScoreMax + ') · 통합 이후 5개년 ' + m.topScoreMeanIntegrated + '점 · 1등급 컷 평균 ' + m.grade1CutMean + '점<br>' +
       '<b>영어</b> 1등급 비율 평균 ' + e.grade1RatioMean + '% (절대평가 2018~2026학년도 9개년, 원점수 ' + e.absoluteCut + '점 이상)<br>' +
-      '<b>과탐</b> 1등급 컷 평균 ' + sc.grade1CutMean + '점 · <b>사탐</b> 1등급 컷 평균 ' + so.grade1CutMean + '점 (2022~2027 확정 6개년, 과목 평균)' +
+      '<b>통합과학</b>·<b>통합사회</b>는 2028학년도부터 선택과목 없이 공통 응시(과목당 25문항·40분·50점)예요. 아래 1등급 컷 평균 ' + sc.grade1CutMean + '점·' + so.grade1CutMean + '점은 개편 직전(2022~2027 확정 6개년) 과탐·사탐 과목 평균 수치예요.' +
       '</div></div>' +
       '<div class="exp-block"><h4>이 기준을 어떻게 쓰나요</h4><div class="exp-text">기본값인 <b>10년 평균</b>은 위 평균 수준의 문항 난이도(b) 분포를 뜻합니다. 과목별 난이도를 바꾸면 목표 난이도 b가 ‘쉬움 −0.9 → 최상 +0.9’로 움직여 출제 문항이 달라집니다. 추정 등급·백분위·전국 등수는 정규분포와 이 10년 기준으로 계산한 <b>시뮬레이션 데모</b>입니다.</div></div>' +
       '<div class="exp-block"><h4>출처</h4><div class="exp-text small muted">' + (n.sources || []).map(esc).join('<br>') + '</div></div>' +
@@ -1393,7 +1465,7 @@ sup, sub { font-size: .72em; line-height: 0; }
       if (ui.bankDiff !== 'all' && String(it.difficulty) !== String(ui.bankDiff)) return false;
       if (ui.bankBookmarkOnly && !bookmarks.has(it.id)) return false;
       if (q) {
-        var hay = [it.id, it.unit, unitFull(it), subSubjectLabelOf(it.subSubject), plain(it.stem), (it.tags || []).join(' '), (it.choices || []).map(function (c) { return plain(c.text); }).join(' '), it.passage ? plain(it.passage.title || '') + ' ' + plain(it.passage.body || '') : ''].join(' ').toLowerCase();
+        var hay = [it.id, it.unit, it.unitLabel || '', it.legacySubject || '', unitFull(it), subSubjectLabelOf(it.subSubject), it.alignment ? (ALIGNMENT_LABEL[it.alignment] || '') : '', plain(it.stem), (it.tags || []).join(' '), (it.choices || []).map(function (c) { return plain(c.text); }).join(' '), it.passage ? plain(it.passage.title || '') + ' ' + plain(it.passage.body || '') : ''].join(' ').toLowerCase();
         if (hay.indexOf(q) < 0) return false;
       }
       return true;
@@ -1429,7 +1501,7 @@ sup, sub { font-size: .72em; line-height: 0; }
         '<div class="row between" style="margin-bottom:10px;gap:8px"><div><b>문제은행</b><div class="small muted">총 ' + ITEMS.length + '문항 · 자체 출제 ' + srcCount.original + ' · 평가원 기출 ' + srcCount.past + ' · 지금 범위 ' + scoped.length + '문항' + (ss ? ' (' + esc(ssLabel) + ')' : '') + ' · 푼 문항 ' + solved + ' · 북마크 ' + bookmarks.size + '</div></div>' +
         '<div class="row" style="gap:6px"><button class="chip sm' + (ui.bankBookmarkOnly ? ' active' : '') + '" data-act="bank-bm-only" aria-pressed="' + ui.bankBookmarkOnly + '">' + ic('bookmark', 15) + ' 북마크만</button>' +
         '<button class="chip sm" data-act="bank-reset">초기화</button></div></div>' +
-        '<input class="field" type="search" inputmode="search" placeholder="검색: 단원·세부과목·태그·문항 (예: 미분, 기출, 생물 발광)" value="' + esc(ui.bankQuery) + '" data-field="bank-search" aria-label="문제은행 검색">' +
+        '<input class="field" type="search" inputmode="search" placeholder="검색: 단원·세부과목·태그·문항 (예: 미분, 기출, 산화 환원)" value="' + esc(ui.bankQuery) + '" data-field="bank-search" aria-label="문제은행 검색">' +
         '<div class="hscroll" style="margin-top:10px">' +
           [['all', '전체 출처'], ['original', '자체 출제'], ['past', '기출']].map(function (o) {
             return '<button class="chip sm' + (ui.bankSource === o[0] ? ' active' : '') + '" data-act="bank-source" data-id="' + o[0] + '" aria-pressed="' + (ui.bankSource === o[0]) + '">' + o[1] + '</button>';
@@ -1553,7 +1625,7 @@ sup, sub { font-size: .72em; line-height: 0; }
     var ss = activeSubSubject();
     return '' +
       '<section class="card plain">' +
-        '<div class="row between" style="margin-bottom:10px;gap:8px"><div><b>개념·공식·어휘 카드</b><div class="small muted">' + WORDS.length + '장 · 과탐·사탐은 세부과목까지 붙어 있어요' + (ss ? ' · 지금 범위 ' + scoped + '장 (' + esc(subSubjectLabelOf(ss)) + ')' : '') + ' · 북마크 ' + cardBookmarks.size + (cardWrong.size ? ' · 대결 오답 ' + cardWrong.size : '') + '</div></div>' +
+        '<div class="row between" style="margin-bottom:10px;gap:8px"><div><b>개념·공식·어휘 카드</b><div class="small muted">' + WORDS.length + '장 · 통합과학·통합사회는 세부과목·단원까지 붙어 있어요' + (ss ? ' · 지금 범위 ' + scoped + '장 (' + esc(subSubjectLabelOf(ss)) + ')' : '') + ' · 북마크 ' + cardBookmarks.size + (cardWrong.size ? ' · 대결 오답 ' + cardWrong.size : '') + '</div></div>' +
         '<button class="chip sm' + (ui.cardBookmarkOnly ? ' active' : '') + '" data-act="card-bm-only" aria-pressed="' + ui.cardBookmarkOnly + '">' + ic('bookmark', 15) + ' 북마크만</button></div>' +
         '<input class="field" type="search" inputmode="search" placeholder="카드 검색 (예: 비음화, 인슐린, 기회비용)" value="' + esc(ui.cardQuery) + '" data-field="card-search" aria-label="카드 검색">' +
         '<p class="tiny faint" style="margin:8px 2px 0">카드를 누르면 뜻·예시·주의 포인트가 보여요. 대결에서 틀린 카드는 자동으로 표시돼요.</p>' +
@@ -1698,7 +1770,7 @@ sup, sub { font-size: .72em; line-height: 0; }
         '<details class="more"><summary><span>점수 계산 방식</span><span class="sum-hint">3PL IRT · EAP · 과목별 독립</span></summary>' +
           '<div class="exp-block"><div class="exp-text">과목별 3PL IRT(5지선다 추측도 c=0.20) · 과목별 EAP 추정(사전 N(0,1)) · 최근 90일 응답 · 반감기 30일 · 표준점수 = 100 + 20θ<br>' +
           '국어 θ ' + e.subjects.korean.theta + ' (SE ' + e.subjects.korean.se + ') · 영어 θ ' + e.subjects.english.theta + ' (SE ' + e.subjects.english.se + ') · 수학 θ ' + e.subjects.math.theta + ' (SE ' + e.subjects.math.se + ')<br>' +
-          '과탐 θ ' + e.subjects.science.theta + ' (SE ' + e.subjects.science.se + ') · 사탐 θ ' + e.subjects.social.theta + ' (SE ' + e.subjects.social.se + ')<br>' +
+          '통합과학 θ ' + e.subjects.science.theta + ' (SE ' + e.subjects.science.se + ') · 통합사회 θ ' + e.subjects.social.theta + ' (SE ' + e.subjects.social.se + ')<br>' +
           '백분위·등급·전국 등수: 정규분포 CDF로 계산한 시뮬레이션 추정(1등급 4%·2등급 11%·3등급 23%… 누적 비율 기준, 영어는 절대평가 원점수 환산)</div></div></details>' +
         normsDetailsHtml() +
       '</section>' +
@@ -1720,7 +1792,7 @@ sup, sub { font-size: .72em; line-height: 0; }
           '<div style="margin-top:8px">' +
             '<div class="kpi"><span class="muted">자체 출제</span><b>' + srcCount.original + '문항</b></div>' +
             '<div class="kpi"><span class="muted">평가원 기출</span><b>' + srcCount.past + '문항</b></div>' +
-            '<div class="kpi"><span class="muted">과목별</span><b>국어 ' + (BANK.meta.subjectCounts.korean) + ' · 영어 ' + (BANK.meta.subjectCounts.english) + ' · 수학 ' + (BANK.meta.subjectCounts.math) + ' · 과탐 ' + (BANK.meta.subjectCounts.science) + ' · 사탐 ' + (BANK.meta.subjectCounts.social) + '</b></div>' +
+            '<div class="kpi"><span class="muted">과목별</span><b>국어 ' + (BANK.meta.subjectCounts.korean) + ' · 영어 ' + (BANK.meta.subjectCounts.english) + ' · 수학 ' + (BANK.meta.subjectCounts.math) + ' · 통합과학 ' + (BANK.meta.subjectCounts.science) + ' · 통합사회 ' + (BANK.meta.subjectCounts.social) + '</b></div>' +
           '</div>' +
           '<p class="tiny faint" style="margin:8px 0 0">기출은 한국교육과정평가원이 공개한 문제지·정답표 원문과 대조해 수록했어요(2027학년도 수능 국어 35번, 2026학년도 6월 모의평가 13문항). 자세한 출처는 문제 카드의 배지와 문제은행에서 확인하세요.</p>' +
         '</section>' +
@@ -2851,6 +2923,7 @@ sup, sub { font-size: .72em; line-height: 0; }
       case 'tab': setTab(id); break;
       case 'subject': setSubject(id); break;
       case 'subsubject': setSubSubject(id); break;
+      case 'unit': setUnit(id); break;
       case 'test-sub': ui.testSub = id; renderView(); break;
       case 'review-sub': ui.reviewSub = id; renderView(); break;
       case 'rank-sub': ui.rankSub = id; renderView(); break;

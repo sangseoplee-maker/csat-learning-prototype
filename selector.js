@@ -26,21 +26,32 @@
 
   var DAY = 24 * 60 * 60 * 1000;
   var SUBJECTS = ['korean', 'english', 'math', 'science', 'social'];
-  var SUBJECT_LABEL = { korean: '국어', english: '영어', math: '수학', science: '과탐', social: '사탐' };
+  var SUBJECT_LABEL = { korean: '국어', english: '영어', math: '수학', science: '통합과학', social: '통합사회' };
 
-  // 세부과목 — 과탐 8과목(물리학I~지구과학II), 사탐 9과목(생활과 윤리~사회·문화)
+  // 2028학년도 개편 세부과목 — 통합과학1·2 / 통합사회1·2 (선택과목 폐지)
   var SUBSUBJECTS = {
     science: [
-      { key: 'phy1', label: '물리학I' }, { key: 'phy2', label: '물리학II' },
-      { key: 'chem1', label: '화학I' }, { key: 'chem2', label: '화학II' },
-      { key: 'bio1', label: '생명과학I' }, { key: 'bio2', label: '생명과학II' },
-      { key: 'earth1', label: '지구과학I' }, { key: 'earth2', label: '지구과학II' }
+      { key: 'sc1', label: '통합과학1' }, { key: 'sc2', label: '통합과학2' }
     ],
     social: [
-      { key: 'ethics', label: '생활과 윤리' }, { key: 'thought', label: '윤리와 사상' },
-      { key: 'kgeo', label: '한국지리' }, { key: 'wgeo', label: '세계지리' },
-      { key: 'eahist', label: '동아시아사' }, { key: 'whist', label: '세계사' },
-      { key: 'econ', label: '경제' }, { key: 'polaw', label: '정치와 법' }, { key: 'soc', label: '사회·문화' }
+      { key: 'is1', label: '통합사회1' }, { key: 'is2', label: '통합사회2' }
+    ]
+  };
+  // 2028 공식 단원(16개) — 세부과목별 단원 칩
+  var UNITS = {
+    sc1: [
+      { code: 'sc1_01', label: '과학의 기초' }, { code: 'sc1_02', label: '물질과 규칙성' }, { code: 'sc1_03', label: '시스템과 상호작용' }
+    ],
+    sc2: [
+      { code: 'sc2_01', label: '변화와 다양성' }, { code: 'sc2_02', label: '환경과 에너지' }, { code: 'sc2_03', label: '과학과 미래 사회' }
+    ],
+    is1: [
+      { code: 'is1_01', label: '통합적 관점' }, { code: 'is1_02', label: '인간, 사회, 환경과 행복' }, { code: 'is1_03', label: '자연환경과 인간' },
+      { code: 'is1_04', label: '문화와 다양성' }, { code: 'is1_05', label: '생활공간과 사회' }
+    ],
+    is2: [
+      { code: 'is2_01', label: '인권보장과 헌법' }, { code: 'is2_02', label: '사회정의와 불평등' }, { code: 'is2_03', label: '시장경제와 지속가능발전' },
+      { code: 'is2_04', label: '세계화와 평화' }, { code: 'is2_05', label: '미래와 지속가능한 삶' }
     ]
   };
   var SUBSUBJECT_LABEL = {};
@@ -488,9 +499,10 @@
       var gain = -m.M * nk * G_PER_ITEM;
       var unitName = key;
       var hit = items.filter(function (it) { return unitOf(it) === key; })[0];
-      if (hit && hit.unit) {
+      if (hit && (hit.unitLabel || hit.unit)) {
         var ss = hit.subSubjectLabel || subSubjectLabel(hit.subSubject);
-        unitName = ss ? (ss + ' · ' + hit.unit) : hit.unit;
+        var uname = hit.unitLabel || hit.unit;
+        unitName = ss ? (ss + ' · ' + uname) : uname;
       }
       rows.push(Object.assign({}, m, { subType: key, unitName: unitName, nk: round(nk, 2), gain: round(gain, 1) }));
     });
@@ -792,7 +804,7 @@
 
   return {
     SUBJECTS: SUBJECTS, SUBJECT_LABEL: SUBJECT_LABEL, NORMS: NORMS,
-    SUBSUBJECTS: SUBSUBJECTS, SUBSUBJECT_LABEL: SUBSUBJECT_LABEL,
+    SUBSUBJECTS: SUBSUBJECTS, SUBSUBJECT_LABEL: SUBSUBJECT_LABEL, UNITS: UNITS,
     subSubjectOf: subSubjectOf, subSubjectLabel: subSubjectLabel, subSubjectKeys: subSubjectKeys,
     DIFFICULTY_LEVELS: DIFFICULTY_LEVELS, NATIONAL_N: NATIONAL_N,
     defaultLevels: defaultLevels, normalizeLevels: normalizeLevels,
